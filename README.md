@@ -11,9 +11,9 @@ file, so they can't say different things.
 | File | What it is |
 |---|---|
 | `content/site.json` | **The only place to edit content.** Every fact on every version comes from here. |
-| `templates/` | Designs. A design only decides layout; it renders the content it's given. |
+| `templates/` | Designs. A design only decides layout; it renders the content it's given. `sky` is the website for people, `editorial` the agent page. |
 | `scripts/build.mjs` | Builds every output below from the content. |
-| `index.html` | Website for people. |
+| `index.html` | Website for people (`sky` design: fonts self-hosted in `assets/`, no images, no framework). |
 | `agent/index.html` | Agent version: the editorial design, with schema.org JSON-LD and links to the files below. |
 | `index.md`, `llms-full.txt` | The whole site as Markdown. |
 | `llms.txt` | Index for language models ([llmstxt.org](https://llmstxt.org)). |

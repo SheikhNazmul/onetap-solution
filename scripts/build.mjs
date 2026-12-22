@@ -16,13 +16,13 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { ROOT, FILES, loadContent, siteUrl, toMarkdown, toLlmsTxt, toJson } from './lib.mjs';
 import { render as editorial } from '../templates/editorial/render.mjs';
+import { render as sky } from '../templates/sky/render.mjs';
 
-// Which design renders which version. The current editorial design is the
-// agent version. A new design for people replaces `human` here; it receives
-// the same content object, so it can't show different facts.
+// Which design renders which version. Both receive the same content object,
+// so they can't show different facts; only the form differs.
 const DESIGNS = {
-  agent: editorial,
-  human: editorial,
+  agent: editorial, // the original editorial page
+  human: sky,       // the visual website for people
 };
 
 export function buildAll(env = process.env) {
