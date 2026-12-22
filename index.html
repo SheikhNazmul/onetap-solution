@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One Tap Solution portfolio</title>
-<meta name="claude:search" content="A monochrome, interactive one-page site for One Tap Solution, a forward deployed AI engineering team led by its founder. It opens on a rim-lit 3D relief of the founder's face that can be dragged to turn, with the name set in large extruded letters. Below are a statement that lights up word by word, a curved 3D carousel of case studies, an expandable process list, services, tools and contact. Also a WebGL or Three.js agency portfolio or founder landing page.">
+<meta name="claude:search" content="A monochrome, interactive one-page site for One Tap Solution, a forward deployed AI engineering team led by its founder. It opens on a 3D particle portrait of the founder's face that assembles on load and can be dragged to turn, with the name set in large extruded letters. Below are a statement that lights up word by word, a curved 3D carousel of case studies, an expandable process list, services, tools and contact. Also a WebGL or Three.js agency portfolio or founder landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -154,7 +154,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <main id="top">
 <section class="hero" aria-label="Sheikh Nazmul Islam">
-<canvas id="face" role="img" aria-label="3D relief of Sheikh Nazmul Islam's face. Drag to turn it."></canvas>
+<canvas id="face" role="img" aria-label="3D particle portrait of Sheikh Nazmul Islam's face. Drag to turn it."></canvas>
 <div class="nm top" aria-hidden="true"><h1 data-name="Sheikh"></h1></div>
 <div class="nm bot" aria-hidden="true"><h1 data-name="Nazmul Islam"></h1></div>
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Sheikh Nazmul Islam</h1>
@@ -343,50 +343,87 @@ document.getElementById('copy').addEventListener('click',async()=>{
 {
 const cv=document.getElementById('face');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fallback(){
+  cv.style.display='none';
+  const im=document.createElement('img');im.src='face.jpg';im.alt='Sheikh Nazmul Islam';
+  im.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:58%;border-radius:50%;filter:grayscale(1) contrast(1.1);box-shadow:0 0 0 2px #fff,0 0 60px rgba(255,255,255,.25)';
+  cv.parentNode.insertBefore(im,cv);
+}
 try{
   if(!window.THREE)throw new Error('no three');
-  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setClearColor(0x000000,0);
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true});
+  const DPR=Math.min(devicePixelRatio||1,2);
+  R.setPixelRatio(DPR);R.setClearColor(0x000000,0);
   const S=new THREE.Scene();
-  const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,7.2);
+  const C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,7.4);
   const G=new THREE.Group();S.add(G);
-  const tex=new THREE.TextureLoader().load('face.jpg');
-  const U={tex:{value:tex},uGlow:{value:1},uLight:{value:new THREE.Vector2(-.6,.8)}};
-  const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:THREE.DoubleSide,
+  const U={uT:{value:0},uM:{value:new THREE.Vector2(99,99)},uSize:{value:1},uIntro:{value:still?1:0}};
+  const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
    vertexShader:`
-    uniform sampler2D tex;varying vec2 vUv;varying float vDome;
-    void main(){vUv=uv;vec2 q=(uv-vec2(.49,.47))/vec2(.44,.47);float r=dot(q,q);
-     float dome=sqrt(max(0.,1.-r));vec3 c=texture2D(tex,uv).rgb;float l=dot(c,vec3(.299,.587,.114));
-     vec3 p=position;p.z+=dome*.95+l*.14;vDome=dome;
-     gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    attribute vec3 aFrom;attribute float aLum;attribute float aRnd;
+    uniform float uT,uSize,uIntro;uniform vec2 uM;varying float vL;
+    void main(){
+      float k=clamp(uIntro*1.6-aRnd*.6,0.,1.);k=k*k*(3.-2.*k);
+      vec3 p=mix(aFrom,position,k);
+      vec2 d=p.xy-uM;float r=length(d);
+      p.xy+=normalize(d+1e-5)*smoothstep(.55,0.,r)*.28;
+      p.z+=sin(uT*.8+aRnd*6.283)*.015;
+      vec4 mv=modelViewMatrix*vec4(p,1.);
+      gl_PointSize=uSize*(1.2+aLum*2.6)*(7.4/-mv.z);
+      vL=aLum;gl_Position=projectionMatrix*mv;}`,
    fragmentShader:`
-    uniform sampler2D tex;uniform float uGlow;uniform vec2 uLight;varying vec2 vUv;varying float vDome;
-    void main(){vec3 c=texture2D(tex,vUv).rgb;float l=dot(c,vec3(.299,.587,.114));
-     l=smoothstep(.03,.82,l);vec2 q=(vUv-vec2(.49,.47))/vec2(.44,.47);float r=length(q);
-     float mask=1.-smoothstep(.74,.97,r);
-     float rim=smoothstep(.72,.9,r)*(1.-smoothstep(.9,1.02,r));
-     float side=.25+.75*max(0.,dot(normalize(q+1e-4),normalize(uLight)));
-     float shade=.35+.65*vDome;
-     vec3 col=vec3(l*shade)*mask+vec3(1.)*rim*side*uGlow;
-     float a=clamp(mask+rim*side*uGlow,0.,1.);
-     gl_FragColor=vec4(col,a);}`});
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(2.4,3.6,160,240),mat);
-  G.add(face);
-  // soft halo behind
-  const hc=document.createElement('canvas');hc.width=hc.height=256;const hg=hc.getContext('2d');
-  const grd=hg.createRadialGradient(128,128,0,128,128,128);grd.addColorStop(0,'rgba(255,255,255,.22)');grd.addColorStop(.5,'rgba(255,255,255,.05)');grd.addColorStop(1,'rgba(255,255,255,0)');
-  hg.fillStyle=grd;hg.fillRect(0,0,256,256);
-  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(hc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
-  halo.scale.set(7,7,1);halo.position.z=-1.2;S.add(halo);
+    varying float vL;
+    void main(){vec2 c=gl_PointCoord-.5;float d=length(c);if(d>.5)discard;
+      float a=smoothstep(.5,.1,d)*(.25+vL*.95);gl_FragColor=vec4(vec3(1.),a);}`});
+
+  const img=new Image();
+  img.onload=()=>{
+    const W=200,H=300,st=2;
+    const c=document.createElement('canvas');c.width=W;c.height=H;
+    const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,W,H);
+    let data;try{data=g.getImageData(0,0,W,H).data;}catch(e){fallback();return;}
+    const P=[],F=[],L=[],Q=[];
+    for(let y=0;y<H;y+=st)for(let x=0;x<W;x+=st){
+      const u=x/W,v=y/H,qx=(u-.49)/.42,qy=(v-.46)/.46,rr=qx*qx+qy*qy;
+      if(rr>1)continue;
+      const i=(y*W+x)*4;let l=(data[i]*.299+data[i+1]*.587+data[i+2]*.114)/255;
+      l=Math.min(1,Math.max(0,(l-.06)/.72));
+      const fade=1-Math.max(0,(Math.sqrt(rr)-.78)/.22);
+      l*=fade;if(l<.07)continue;
+      const jx=(Math.random()-.5)*st/W,jy=(Math.random()-.5)*st/H;
+      const dome=Math.sqrt(Math.max(0,1-rr));
+      P.push((u+jx-.5)*2.4,(.5-v-jy)*3.6,dome*.45+l*.35);
+      const a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1),rad=4+Math.random()*4;
+      F.push(rad*Math.sin(b)*Math.cos(a),rad*Math.cos(b),rad*Math.sin(b)*Math.sin(a)-2);
+      L.push(l);Q.push(Math.random());
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+    geo.setAttribute('aFrom',new THREE.Float32BufferAttribute(F,3));
+    geo.setAttribute('aLum',new THREE.Float32BufferAttribute(L,1));
+    geo.setAttribute('aRnd',new THREE.Float32BufferAttribute(Q,1));
+    G.add(new THREE.Points(geo,mat));
+    started=performance.now();
+  };
+  img.onerror=fallback;
+  img.src='face.jpg';
+  let started=0;
 
   let ry=0,rx=0,vy=0,vx=0,drag=null,t=0;
+  const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hit=new THREE.Vector3(),ndc=new THREE.Vector2();
+  function aim(e){const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+    ray.setFromCamera(ndc,C);if(ray.ray.intersectPlane(plane,hit)){G.worldToLocal(hit);U.uM.value.set(hit.x,hit.y);}}
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry,rx};cv.setPointerCapture(e.pointerId);});
-  cv.addEventListener('pointermove',e=>{if(!drag)return;const ny=drag.ry+(e.clientX-drag.x)*.006,nx=drag.rx+(e.clientY-drag.y)*.004;vy=ny-ry;vx=nx-rx;ry=ny;rx=Math.max(-.5,Math.min(.5,nx));});
-  cv.addEventListener('pointerup',()=>{drag=null;});
-  cv.addEventListener('pointercancel',()=>{drag=null;});
+  cv.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse'&&!still)aim(e);
+    if(!drag)return;const ny=drag.ry+(e.clientX-drag.x)*.005,nx=drag.rx+(e.clientY-drag.y)*.003;
+    vy=ny-ry;vx=nx-rx;ry=Math.max(-.7,Math.min(.7,ny));rx=Math.max(-.35,Math.min(.35,nx));});
+  const end=()=>{drag=null;};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.addEventListener('pointerleave',()=>U.uM.value.set(99,99));
 
   function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;
-    C.position.z=w<700?9.4:7.2;C.updateProjectionMatrix();}
+    C.position.z=w<700?9.6:7.4;C.updateProjectionMatrix();U.uSize.value=DPR*(w<700?1.15:1);}
   const faceObs=new ResizeObserver(size);faceObs.observe(cv);size();
 
   let last=performance.now();
@@ -394,24 +431,15 @@ try{
     requestAnimationFrame(frame);
     if(document.hidden)return;
     const r=cv.getBoundingClientRect();if(r.bottom<0)return;
-    const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;
-    if(!drag){
-      if(!still){ry+=vy;rx+=vx;vy*=.92;vx*=.92;
-        const ty=Math.sin(t*.45)*.32,tx=Math.sin(t*.3)*.06;
-        ry+=(ty-ry)*.02;rx+=(tx-rx)*.03;}
-    }
+    const dt=Math.min((now-last)/1000,.05);last=now;t+=dt;U.uT.value=t;
+    if(started&&!still)U.uIntro.value=Math.min(1,(now-started)/2600);
+    if(!drag&&!still){ry+=vy;rx+=vx;vy*=.9;vx*=.9;
+      ry+=(Math.sin(t*.4)*.22-ry)*.015;rx+=(Math.sin(t*.27)*.05-rx)*.02;}
     G.rotation.set(rx,ry,0);
-    U.uLight.value.set(-.6-ry*.8,.8);
-    U.uGlow.value=.85+(still?0:Math.sin(t*1.2)*.12);
     R.render(S,C);
   }
   requestAnimationFrame(frame);
-}catch(e){
-  cv.style.display='none';
-  const im=document.createElement('img');im.src='face.jpg';im.alt='Sheikh Nazmul Islam';
-  im.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:58%;border-radius:50%;filter:grayscale(1) contrast(1.1);box-shadow:0 0 0 2px #fff,0 0 60px rgba(255,255,255,.25)';
-  cv.parentNode.insertBefore(im,cv);
-}
+}catch(e){fallback();}
 }
 </script>
 </body>
