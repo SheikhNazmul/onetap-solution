@@ -1,0 +1,28 @@
+# One Tap Solution
+
+> One Tap Solution is a forward deployed engineering team that embeds with your staff and ships AI agents and automation into production.
+
+One Tap Solution is a forward deployed engineering team. We sit inside your workflow, learn how the work really gets done, put automation and AI agents into production, and stay on to run and improve them. Led by Sheikh Nazmul Islam, founder and engineer. Based in Bangladesh, working with teams in any time zone.
+
+## Site
+- [Full site as Markdown](https://sheikhnazmul.github.io/onetap-solution/index.md): how we work, products, services, stack and contact in one file
+- [Services and contact as JSON](https://sheikhnazmul.github.io/onetap-solution/services.json): the same facts as structured data
+- [Agent page](https://sheikhnazmul.github.io/onetap-solution/agent/): the agent version of the site as HTML, with schema.org data
+- [Website for people](https://sheikhnazmul.github.io/onetap-solution/): the visual version
+
+## Products
+- [Jobab](https://jobab.onrender.com): An AI moderator for online shops in Bangladesh that sell through Facebook and WhatsApp.
+- FiberOps: A management platform for small internet providers, built to solve subscriber problems, not only to show them.
+
+## Services
+- n8n automation: We connect the tools your team already uses and remove the copy-paste work between them: leads, orders, reports and handoffs.
+- WhatsApp AI assistant: An assistant on your business number that answers customers, collects details and passes the hard cases to your staff.
+- AI chatbots and agents: Agents that use your data and tools to finish a task, not only chat: look up an order, open a ticket, assign a person.
+- Web development: Dashboards, internal tools and websites around the automation, so your team can see and control what the AI is doing.
+
+## Contact
+- Email: sheikhnazmulislamnir@gmail.com
+- [Website](https://one-tap-solution-beryl.vercel.app)
+- [GitHub](https://github.com/SheikhNazmul)
+- [Founder's portfolio](https://sheikhnazmul.github.io/portfolio)
+- [YouTube](https://www.youtube.com/@TheAI_AutomationNiRzShow)

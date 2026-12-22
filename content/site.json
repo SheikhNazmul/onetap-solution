@@ -1,0 +1,99 @@
+{
+  "name": "One Tap Solution",
+  "tagline": "Forward deployed AI engineering",
+  "summary": "One Tap Solution is a forward deployed engineering team that embeds with your staff and ships AI agents and automation into production.",
+  "hero": {
+    "title": "We join your team and ship the AI that runs your operations.",
+    "lede": "One Tap Solution is a forward deployed engineering team. We sit inside your workflow, learn how the work really gets done, put automation and AI agents into production, and stay on to run and improve them.",
+    "primaryCta": "Start with one workflow",
+    "secondaryCta": "See what we've built"
+  },
+  "founder": {
+    "name": "Sheikh Nazmul Islam",
+    "role": "founder and engineer",
+    "location": "Bangladesh",
+    "note": "Based in Bangladesh, working with teams in any time zone."
+  },
+  "how": {
+    "title": "How a forward deployed engagement runs",
+    "lede": "An agency hands over a build and leaves. We work the other way: inside your tools, next to your people, until the system carries real load.",
+    "steps": [
+      {"name": "Discover", "text": "Short sessions with the people who do the work. We look at the messages, sheets and systems they handle every day.", "youGet": "a map of the one workflow worth automating first."},
+      {"name": "Embed", "text": "We join your channels and tools like a member of staff and learn the exceptions, shortcuts and unwritten rules.", "youGet": "a written spec your team has checked."},
+      {"name": "Ship", "text": "We build the smallest version that does real work, put it in front of real users, and harden it from what breaks.", "youGet": "a working agent or automation in production."},
+      {"name": "Operate", "text": "We stay on after launch to monitor, fix and extend it as your business changes. One team knows the system end to end.", "youGet": "a system that keeps improving."}
+    ]
+  },
+  "work": {
+    "title": "Work we've built and run",
+    "lede": "Two products we designed, built and operate ourselves, and one example of the kind of workflow we set up for clients.",
+    "products": [
+      {
+        "name": "Jobab",
+        "kind": "Product for Facebook and WhatsApp shops",
+        "summary": "An AI moderator for online shops in Bangladesh that sell through Facebook and WhatsApp.",
+        "url": "https://jobab.onrender.com",
+        "urlLabel": "Open the live demo",
+        "problem": "Shops that sell on Facebook answer the same questions all day about price, stock and delivery, across comments, Messenger and WhatsApp. Slow replies lose orders.",
+        "built": "One AI that works the whole inbox for the shop.",
+        "features": ["Replies to inbox messages and page comments", "Takes orders from the conversation", "Shows everything in one dashboard"]
+      },
+      {
+        "name": "FiberOps",
+        "kind": "Product for internet providers",
+        "summary": "A management platform for small internet providers, built to solve subscriber problems, not only to show them.",
+        "problem": "Small providers run support from one phone number. Complaints about outages and slow lines reach a technician by hand, and the owner finds out late.",
+        "built": "Each provider gets its own workspace and login.",
+        "features": ["An AI agent answers subscribers in Bangla on WhatsApp and calls", "It works through the problem and assigns a technician", "Owners set monitoring limits and get WhatsApp alerts", "Network and billing data is read with read-only access"]
+      }
+    ],
+    "example": {
+      "kind": "Example n8n workflow",
+      "title": "From new lead to first reply, without anyone copying data",
+      "summary": "A typical first workflow: what used to be a person's morning becomes a flow that runs in seconds, with a human checking the message before it goes out.",
+      "steps": [
+        {"name": "Form filled", "text": "Website or ad lead"},
+        {"name": "Enrich", "text": "Company and need"},
+        {"name": "AI scores", "text": "Fit and urgency", "role": "ai"},
+        {"name": "Logged", "text": "CRM or sheet"},
+        {"name": "Reply drafted", "text": "In your voice", "role": "ai"},
+        {"name": "You approve", "text": "Then it sends", "role": "you"}
+      ],
+      "note": "This flow is an illustrative example of our approach, not a client project."
+    }
+  },
+  "services": {
+    "title": "What we can put into production for you",
+    "lede": "Every service starts with discovery and ends with us running what we built, for as long as it's useful to you.",
+    "items": [
+      {"name": "n8n automation", "text": "We connect the tools your team already uses and remove the copy-paste work between them: leads, orders, reports and handoffs.", "detailLabel": "Runs on", "detail": "your own n8n, or one we set up and maintain."},
+      {"name": "WhatsApp AI assistant", "text": "An assistant on your business number that answers customers, collects details and passes the hard cases to your staff.", "detailLabel": "Speaks", "detail": "English and Bangla, with voice replies where needed."},
+      {"name": "AI chatbots and agents", "text": "Agents that use your data and tools to finish a task, not only chat: look up an order, open a ticket, assign a person.", "detailLabel": "Built for", "detail": "web chat, Messenger, WhatsApp or Telegram."},
+      {"name": "Web development", "text": "Dashboards, internal tools and websites around the automation, so your team can see and control what the AI is doing.", "detailLabel": "Built with", "detail": "React front ends and Python back ends."}
+    ]
+  },
+  "stack": {
+    "title": "The tools we build with",
+    "lede": "We pick what fits the system you already run, and we can work inside your cloud accounts and repositories.",
+    "groups": [
+      {"name": "Automation", "items": ["n8n", "Webhooks", "REST APIs", "Scheduled jobs"]},
+      {"name": "AI", "items": ["LLM agents with tools", "Search over your documents", "Bangla and English", "Text to speech"]},
+      {"name": "Channels", "items": ["WhatsApp", "Facebook Messenger", "Page comments", "Telegram", "Web chat"]},
+      {"name": "Back end", "items": ["Python", "FastAPI", "PostgreSQL", "Docker"]},
+      {"name": "Front end", "items": ["React", "Dashboards", "Admin panels"]},
+      {"name": "Deploy", "items": ["GitHub", "Vercel", "Render", "Netlify"]}
+    ]
+  },
+  "contact": {
+    "title": "Tell us one workflow that eats your team's week.",
+    "lede": "Send a short note on what it is and which tools it touches. We'll reply with how we'd approach it and what the first working version would do.",
+    "email": "sheikhnazmulislamnir@gmail.com",
+    "emailSubject": "A workflow for One Tap Solution",
+    "links": [
+      {"name": "Website", "url": "https://one-tap-solution-beryl.vercel.app", "label": "one-tap-solution-beryl.vercel.app"},
+      {"name": "GitHub", "url": "https://github.com/SheikhNazmul", "label": "github.com/SheikhNazmul"},
+      {"name": "Founder's portfolio", "url": "https://sheikhnazmul.github.io/portfolio", "label": "sheikhnazmul.github.io/portfolio"},
+      {"name": "YouTube", "url": "https://www.youtube.com/@TheAI_AutomationNiRzShow", "label": "AI automation walkthroughs"}
+    ]
+  }
+}

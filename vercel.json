@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/build.mjs",
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        { "key": "Vary", "value": "Accept, User-Agent" },
+        { "key": "Link", "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </services.json>; rel=\"alternate\"; type=\"application/json\", </llms.txt>; rel=\"help\"" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
+        { "key": "Link", "value": "</>; rel=\"canonical\"" }
+      ]
+    },
+    {
+      "source": "/(llms|llms-full)\\.txt",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/agent/(.*)",
+      "headers": [{ "key": "Link", "value": "</>; rel=\"canonical\"" }]
+    }
+  ]
+}

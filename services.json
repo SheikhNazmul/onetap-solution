@@ -1,0 +1,163 @@
+{
+  "name": "One Tap Solution",
+  "tagline": "Forward deployed AI engineering",
+  "summary": "One Tap Solution is a forward deployed engineering team that embeds with your staff and ships AI agents and automation into production.",
+  "description": "One Tap Solution is a forward deployed engineering team. We sit inside your workflow, learn how the work really gets done, put automation and AI agents into production, and stay on to run and improve them.",
+  "url": "https://sheikhnazmul.github.io/onetap-solution/",
+  "founder": {
+    "name": "Sheikh Nazmul Islam",
+    "role": "founder and engineer",
+    "location": "Bangladesh"
+  },
+  "howWeWork": [
+    {
+      "step": "Discover",
+      "what": "Short sessions with the people who do the work. We look at the messages, sheets and systems they handle every day.",
+      "youGet": "a map of the one workflow worth automating first."
+    },
+    {
+      "step": "Embed",
+      "what": "We join your channels and tools like a member of staff and learn the exceptions, shortcuts and unwritten rules.",
+      "youGet": "a written spec your team has checked."
+    },
+    {
+      "step": "Ship",
+      "what": "We build the smallest version that does real work, put it in front of real users, and harden it from what breaks.",
+      "youGet": "a working agent or automation in production."
+    },
+    {
+      "step": "Operate",
+      "what": "We stay on after launch to monitor, fix and extend it as your business changes. One team knows the system end to end.",
+      "youGet": "a system that keeps improving."
+    }
+  ],
+  "products": [
+    {
+      "name": "Jobab",
+      "for": "Product for Facebook and WhatsApp shops",
+      "summary": "An AI moderator for online shops in Bangladesh that sell through Facebook and WhatsApp.",
+      "problem": "Shops that sell on Facebook answer the same questions all day about price, stock and delivery, across comments, Messenger and WhatsApp. Slow replies lose orders.",
+      "whatWeBuilt": "One AI that works the whole inbox for the shop.",
+      "features": [
+        "Replies to inbox messages and page comments",
+        "Takes orders from the conversation",
+        "Shows everything in one dashboard"
+      ],
+      "url": "https://jobab.onrender.com"
+    },
+    {
+      "name": "FiberOps",
+      "for": "Product for internet providers",
+      "summary": "A management platform for small internet providers, built to solve subscriber problems, not only to show them.",
+      "problem": "Small providers run support from one phone number. Complaints about outages and slow lines reach a technician by hand, and the owner finds out late.",
+      "whatWeBuilt": "Each provider gets its own workspace and login.",
+      "features": [
+        "An AI agent answers subscribers in Bangla on WhatsApp and calls",
+        "It works through the problem and assigns a technician",
+        "Owners set monitoring limits and get WhatsApp alerts",
+        "Network and billing data is read with read-only access"
+      ]
+    }
+  ],
+  "exampleWorkflow": {
+    "title": "From new lead to first reply, without anyone copying data",
+    "summary": "A typical first workflow: what used to be a person's morning becomes a flow that runs in seconds, with a human checking the message before it goes out.",
+    "steps": [
+      "Form filled: Website or ad lead",
+      "Enrich: Company and need",
+      "AI scores: Fit and urgency",
+      "Logged: CRM or sheet",
+      "Reply drafted: In your voice",
+      "You approve: Then it sends"
+    ],
+    "note": "This flow is an illustrative example of our approach, not a client project."
+  },
+  "services": [
+    {
+      "name": "n8n automation",
+      "description": "We connect the tools your team already uses and remove the copy-paste work between them: leads, orders, reports and handoffs.",
+      "runs_on": "your own n8n, or one we set up and maintain."
+    },
+    {
+      "name": "WhatsApp AI assistant",
+      "description": "An assistant on your business number that answers customers, collects details and passes the hard cases to your staff.",
+      "speaks": "English and Bangla, with voice replies where needed."
+    },
+    {
+      "name": "AI chatbots and agents",
+      "description": "Agents that use your data and tools to finish a task, not only chat: look up an order, open a ticket, assign a person.",
+      "built_for": "web chat, Messenger, WhatsApp or Telegram."
+    },
+    {
+      "name": "Web development",
+      "description": "Dashboards, internal tools and websites around the automation, so your team can see and control what the AI is doing.",
+      "built_with": "React front ends and Python back ends."
+    }
+  ],
+  "stack": {
+    "Automation": [
+      "n8n",
+      "Webhooks",
+      "REST APIs",
+      "Scheduled jobs"
+    ],
+    "AI": [
+      "LLM agents with tools",
+      "Search over your documents",
+      "Bangla and English",
+      "Text to speech"
+    ],
+    "Channels": [
+      "WhatsApp",
+      "Facebook Messenger",
+      "Page comments",
+      "Telegram",
+      "Web chat"
+    ],
+    "Back end": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "Front end": [
+      "React",
+      "Dashboards",
+      "Admin panels"
+    ],
+    "Deploy": [
+      "GitHub",
+      "Vercel",
+      "Render",
+      "Netlify"
+    ]
+  },
+  "contact": {
+    "email": "sheikhnazmulislamnir@gmail.com",
+    "links": [
+      {
+        "name": "Website",
+        "url": "https://one-tap-solution-beryl.vercel.app"
+      },
+      {
+        "name": "GitHub",
+        "url": "https://github.com/SheikhNazmul"
+      },
+      {
+        "name": "Founder's portfolio",
+        "url": "https://sheikhnazmul.github.io/portfolio"
+      },
+      {
+        "name": "YouTube",
+        "url": "https://www.youtube.com/@TheAI_AutomationNiRzShow"
+      }
+    ]
+  },
+  "versions": {
+    "human": "https://sheikhnazmul.github.io/onetap-solution/",
+    "agent": "https://sheikhnazmul.github.io/onetap-solution/agent/",
+    "markdown": "https://sheikhnazmul.github.io/onetap-solution/index.md",
+    "json": "https://sheikhnazmul.github.io/onetap-solution/services.json",
+    "llms": "https://sheikhnazmul.github.io/onetap-solution/llms.txt"
+  }
+}

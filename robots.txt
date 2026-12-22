@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sheikhnazmul.github.io/onetap-solution/sitemap.xml

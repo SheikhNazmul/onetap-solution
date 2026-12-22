@@ -1,0 +1,80 @@
+<svg class="art" viewBox="0 0 660 470" role="img" aria-labelledby="artt">
+<title id="artt">Diagram: messages and data from a client's own channels flow into an AI agent and automation that we build inside their operation, which then logs orders, assigns technicians and alerts the owner.</title>
+<!-- operation boundary -->
+<rect x="6" y="34" width="648" height="430" fill="var(--panel)" stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="7 6"/>
+<rect x="6" y="6" width="214" height="30" fill="var(--red)"/>
+<text class="w" x="18" y="26">Your operation, where we work</text>
+
+<!-- wires -->
+<path class="wire" id="w1" d="M196 104 C 250 104, 240 200, 278 214"/>
+<path class="wire" id="w2" d="M196 236 C 236 236, 246 236, 278 236"/>
+<path class="wire" id="w3" d="M196 372 C 250 372, 240 270, 278 258"/>
+<path class="wire" id="w4" d="M432 214 C 470 200, 452 104, 482 104"/>
+<path class="wire" id="w5" d="M432 236 C 460 236, 460 236, 482 236"/>
+<path class="wire" id="w6" d="M432 258 C 470 270, 452 372, 482 372"/>
+
+<!-- inputs -->
+<g>
+<rect class="box" x="24" y="58" width="172" height="96"/>
+<text class="t" x="38" y="82">WhatsApp inbox</text>
+<rect x="38" y="94" width="100" height="18" rx="9" fill="var(--panel)"/>
+<rect x="74" y="120" width="108" height="18" rx="9" fill="var(--slate)" opacity=".85"/>
+<text class="s" x="46" y="107">Is the line down?</text>
+</g>
+<g>
+<rect class="box" x="24" y="190" width="172" height="92"/>
+<text class="t" x="38" y="214">Facebook page</text>
+<text class="s" x="38" y="236">Comments, Messenger,</text>
+<text class="s" x="38" y="254">order questions</text>
+<rect x="38" y="264" width="60" height="6" fill="var(--hair)"/><rect x="104" y="264" width="40" height="6" fill="var(--hair)"/>
+</g>
+<g>
+<rect class="box" x="24" y="320" width="172" height="104"/>
+<text class="t" x="38" y="344">Systems you run</text>
+<text class="s" x="38" y="366">Routers, billing, sheets</text>
+<rect x="38" y="380" width="14" height="28" fill="var(--slate)" opacity=".5"/>
+<rect x="58" y="388" width="14" height="20" fill="var(--slate)" opacity=".7"/>
+<rect x="78" y="374" width="14" height="34" fill="var(--slate)"/>
+<rect x="98" y="392" width="14" height="16" fill="var(--slate)" opacity=".6"/>
+<text class="s" x="120" y="406">read only</text>
+</g>
+
+<!-- core -->
+<g>
+<rect x="278" y="150" width="154" height="172" fill="var(--ink)"/>
+<rect x="278" y="150" width="154" height="6" fill="var(--red)"/>
+<text x="292" y="182" style="font:600 15px Inter,sans-serif;fill:var(--bg)">AI agent</text>
+<text x="292" y="202" style="font:400 12.5px Inter,sans-serif;fill:var(--bg);opacity:.75">Bangla and English</text>
+<line x1="292" y1="218" x2="418" y2="218" style="stroke:var(--bg);opacity:.25"/>
+<circle cx="304" cy="246" r="9" fill="var(--slate)"/>
+<circle cx="354" cy="246" r="9" fill="var(--slate)"/>
+<circle cx="404" cy="246" r="9" fill="var(--red)"/>
+<line x1="313" y1="246" x2="345" y2="246" style="stroke:var(--bg);stroke-width:2"/>
+<line x1="363" y1="246" x2="395" y2="246" style="stroke:var(--bg);stroke-width:2"/>
+<text x="292" y="284" style="font:600 13px Inter,sans-serif;fill:var(--bg)">n8n workflow</text>
+<text x="292" y="302" style="font:400 12.5px Inter,sans-serif;fill:var(--bg);opacity:.75">built and run by us</text>
+</g>
+
+<!-- outputs -->
+<g>
+<rect class="box" x="482" y="72" width="156" height="64"/>
+<text class="t" x="496" y="98">Order logged</text>
+<text class="s" x="496" y="118">in your dashboard</text>
+</g>
+<g>
+<rect class="box" x="482" y="204" width="156" height="64"/>
+<text class="t" x="496" y="230">Technician assigned</text>
+<text class="s" x="496" y="250">with the case notes</text>
+</g>
+<g>
+<rect class="box" x="482" y="340" width="156" height="64"/>
+<text class="t" x="496" y="366">Owner alerted</text>
+<text class="s" x="496" y="386">on WhatsApp</text>
+</g>
+
+<!-- pulses -->
+<circle class="pulse" r="5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+<circle class="pulse" r="5"><animateMotion dur="3.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+<circle class="pulse" r="5"><animateMotion dur="3.2s" begin=".6s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
+<circle class="pulse" r="5"><animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+</svg>
